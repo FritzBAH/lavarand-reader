@@ -1,10 +1,11 @@
 """Procedural lamp photography fixture. No thermal or fluid solver."""
+import os
 import cv2
 import numpy as np
 
 ROWS, COLS, W, H = 6, 16, 80, 154
 N = ROWS * COLS
-rng = np.random.default_rng(371)
+rng = np.random.default_rng(int(os.environ.get('LAMP_SEED','371')))
 def rand(a,b,k=1):
     return rng.uniform(a,b,(N,k,1,1)).astype('f')
 

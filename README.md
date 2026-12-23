@@ -55,3 +55,7 @@ To export the optional film, keep work/ after running the experiment, install Pi
 Lamp 014 had the lowest overlap at three seconds. It remains in the dataset pending a decision by Facilities.
 
 
+
+## Second experiment · Astra 6.3
+
+[Field note 02](https://fritzbah.github.io/lavarand-reader/trial/) uses a small local random forest. Astra 6.3 is the fictional lab codename for this test. Install scikit-learn 1.6.1 alongside the original requirements. Run `python trial.py` to fit the selector on 1,152 examples from a separate simulation seed and publish the resulting masks, lamp scores and summary to docs/trial. To remake the 4:5 video, run `python trial_film.py` after the original experiment and the selector. This requires the same fonts and film dependencies. The 99.97% metric counts matching padded background pixels. All three methods round to that number. See the field note for wax overlap and the original frame scores.
