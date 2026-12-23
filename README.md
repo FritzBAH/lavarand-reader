@@ -6,6 +6,8 @@
 
 ![Observed synthetic wall and projected wax masks after one second](docs/poster.jpg)
 
+**Astro 6.3 predicted the wall with 99.97% accuracy.** The secret was moving the camera farther away. The AI, price and timer are fictional. The benchmark trick is reproducible. Run `python benchmark.py` to see what happens when 86,639 real pixel errors stay fixed and the empty background grows. Run `python astro.py` after the experiment to export the parody cuts with the same film prerequisites. The [original study film](https://fritzbah.github.io/lavarand-reader/study.mp4) is also available.
+
 We gave an optical flow algorithm two pictures of 96 simulated lava lamps. At one second it beat holding the last frame still by 14.8 percentage points. By five seconds the frozen frame won by 7.3 points.
 
 The institute is fictional. The scores are measured on one procedural clip. This independent parody of viral AI demonstrations predicts visible shapes only. No Cloudflare footage, affiliation, security claims, training data or cloud account are involved.
@@ -41,7 +43,7 @@ python -m http.server 8000 --directory docs
 
 Open http://localhost:8000. Static files are already compiled. After editing app.ts, use `npx --package typescript@7.1.2 tsc app.ts --target es2020 --outDir docs --strict --skipLibCheck` to rebuild the browser script.
 
-To export the optional film, keep work/ after running the experiment, install Pillow 11.1.0, and run `python film.py` or `python portrait.py`. It uses Windows Georgia, Georgia Italic, Arial and Consolas. On other platforms set FONT_DIR to a directory with compatible TrueType files named georgia.ttf, georgiai.ttf, arial.ttf and consola.ttf. The soundtrack is synthesized locally.
+To export the optional film, keep work/ after running the experiment, install Pillow 11.1.0, and run `python film.py` or `python portrait.py` for the original study edits (these overwrite the film destinations, so run `python astro.py` last). It uses Windows Georgia, Georgia Italic, Arial and Consolas. On other platforms set FONT_DIR to a directory with compatible TrueType files named georgia.ttf, georgiai.ttf, arial.ttf and consola.ttf. The soundtrack is synthesized locally.
 
 ## How the forecast works
 

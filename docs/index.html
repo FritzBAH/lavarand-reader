@@ -9,9 +9,26 @@
 <header><div class="wrap mast"><a class="brand" href="./"><img src="mark.svg" alt="" width="43" height="43">Institute for Decorative<br>Fluid Dynamics</a>
 <nav><a href="#results">Results</a><a href="paper.html">Paper</a><a href="https://github.com/FritzBAH/lavarand-reader">GitHub ↗</a></nav></div></header>
 <main class="wrap">
-<div class="intro"><div><div class="kicker"><i></i> EXPERIMENT 001 &nbsp; / &nbsp; VISUAL FORECASTING</div>
-<h1>LavaRand Reader</h1><p>Two frames. Ninety-six lamps. How far ahead can we see?</p></div>
-<a class="movie" id="movie" href="film.mp4"><span>▶</span> Watch the film</a></div>
+<div class="intro"><div><div class="kicker"><i></i> LAVARAND READER &nbsp; / &nbsp; RESEARCH SATIRE</div>
+<h1>99.97% accurate.</h1><p>We asked Astro 6.3 to predict Cloudflare’s lava wall five seconds ahead.</p><p class="sub">One prompt. Fourteen minutes. Thirty-eight cents.</p></div>
+<a class="movie" id="movie" href="film.mp4"><span>▶</span> Watch the reveal</a></div>
+<div class="lead">
+<div class="cover"><img src="freeze.png" alt="The simulated array of 96 lamps"><span id="camera">01 &nbsp; / &nbsp; SIMULATED CAMERA</span></div>
+<div class="claim"><div class="label">Astro 6.3 &nbsp; / &nbsp; +5 s</div>
+<strong id="inflated">99.97%</strong><div id="status">Reported accuracy · 96 lamps</div>
+<button id="audit">Audit the benchmark ↗</button>
+<div id="review" hidden>
+<div class="scale"><label for="distance">Camera distance</label><output id="factor">16×</output></div>
+<input type="range" id="distance" min="1" max="16" value="16" step="1">
+<div class="scale"><small>ACTUAL SIZE</small><small>FARTHER AWAY</small></div>
+<button id="ablate" aria-pressed="false">Remove all lamps ↗</button></div></div></div>
+<div class="caption"><span><strong>Fig. 0</strong> &nbsp; Submitted to the Committee on Benchmark Integrity.</span><span>Fictional model · Simulated footage</span></div>
+<details class="trick"><summary>Peer review &nbsp; / &nbsp; Why does this work?</summary>
+<p>We counted 86,639 wrong pixels in the predicted wax mask. Then we surrounded both masks with identical blank space. At 16× the width and height, 302,776,320 pixels count toward the score. The exact same mistakes now earn 99.97% agreement.</p>
+<p>Remove the lamps from both images and the two empty masks match perfectly. The committee has recommended a larger building.</p>
+<p>Astro 6.3, the timer and the price are part of the joke. The footage is an original simulation. The actual five-second wax overlap is <b>15.9%</b>. Compare it with doing nothing below.</p></details>
+<div class="kicker"><i></i> THE UNDERLYING EXPERIMENT &nbsp; / &nbsp; 96 SYNTHETIC LAMPS</div>
+<h2>What we actually predicted</h2>
 <section class="instrument" aria-label="Wall experiment">
 <div class="feeds"><div><b><i></i> Observation</b><small>SYNTHETIC CAMERA 01</small></div><div><b><i></i> Forecast</b><small>OPTICAL FLOW</small></div></div>
 <div class="screen"><video id="clip" playsinline muted preload="auto" poster="poster.jpg" aria-label="Observed simulated wall on the left and forecast wax outlines on the right"></video><div class="box" id="left"></div><div class="box" id="right"></div></div>
@@ -37,7 +54,7 @@
 <section><div class="kicker"><i></i> 02 &nbsp; / &nbsp; METHOD</div><h2>A very short memory.</h2>
 <div class="columns"><div><p>Inspired by Cloudflare’s LavaRand wall, we made our own fictional array. The forecaster gets exactly two pictures, half a second apart. It estimates where each patch of wax was going and keeps it moving at that speed.</p>
 <p>The lamps keep changing shape. The forecast has no idea how. Watch two blobs merge and you’ll see the problem.</p></div>
-<div class="resources"><a href="vertical.mp4" download>Portrait film <span>9:16 ↓</span></a><a href="film.mp4" download>Landscape film <span>16:9 ↓</span></a><a href="paper.html">Technical note 001 <span>Read ↗</span></a><a href="observed.mp4" download>Held-out observation <span>MP4 ↓</span></a><a href="https://github.com/FritzBAH/lavarand-reader">Reproduce the study <span>GitHub ↗</span></a></div></div></section>
+<div class="resources"><a href="vertical.mp4" download>Portrait film <span>9:16 ↓</span></a><a href="film.mp4" download>Landscape film <span>16:9 ↓</span></a><a href="study.mp4">Original study film <span>34 SEC ↗</span></a><a href="paper.html">Technical note 001 <span>Read ↗</span></a><a href="observed.mp4" download>Held-out observation <span>MP4 ↓</span></a><a href="https://github.com/FritzBAH/lavarand-reader">Reproduce the study <span>GitHub ↗</span></a></div></div></section>
 </main><footer><div class="wrap"><b>Institute for Decorative Fluid Dynamics</b><p>A fictional lab. Real measurements on simulated lamps. No affiliation with Cloudflare. This experiment predicts visible shapes only.</p><small>Facilities requests that the lamps remain upright.</small></div></footer>
 </body></html>
 

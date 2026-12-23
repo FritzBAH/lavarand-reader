@@ -82,7 +82,7 @@ function graph(){
   }
   el('finding').textContent='At one second, motion scores '+pct(rows[12].mean)+' against '+pct(rows[12].hold)+' for a frozen image. At five seconds the frozen image wins, '+pct(rows[60].hold)+' to '+pct(rows[60].mean)+'.'
 }
-const controls=document.querySelectorAll<HTMLButtonElement|HTMLInputElement>('button,input')
+const controls=document.querySelectorAll<HTMLButtonElement|HTMLInputElement>('.instrument button,.instrument input,.inspection button')
 controls.forEach(b=>b.disabled=true)
 Promise.all([fetch('scores.json').then(r=>r.json()),fetch('replay.mp4').then(r=>r.blob())]).then(([data,video])=>{
   rows=data;graph()
@@ -98,3 +98,32 @@ function filmLink(){
 }
 phone.addEventListener('change',filmLink)
 filmLink()
+const distanceSlider=el('distance') as HTMLInputElement
+const removeLamps=el('ablate') as HTMLButtonElement
+const wallImage=document.querySelector<HTMLImageElement>('.cover img')!
+function showBenchmark(stats:{errors:number,pixels:number}){
+  const update=()=>{
+    const scale=Number(distanceSlider.value)
+    const empty=removeLamps.getAttribute('aria-pressed')==='true'
+    const score=empty?100:100*(1-stats.errors/(stats.pixels*scale**2))
+    wallImage.style.transform='scale('+(empty?0:1/scale)+')'
+    el('inflated').textContent=score.toFixed(2)+'%'
+    el('factor').textContent=scale+'×'
+    el('camera').textContent=empty?'00 / NO LAMPS':'01 / PADDED FRAME'
+    el('status').textContent=empty?'Perfect. Facilities has been promoted.':'Pixel agreement · '+stats.errors.toLocaleString('en-US')+' wrong pixels'
+    removeLamps.textContent=empty?'Restore all 96 lamps ↩':'Remove all lamps ↗'
+    distanceSlider.disabled=empty
+  }
+  distanceSlider.oninput=update
+  removeLamps.onclick=()=>{
+    removeLamps.setAttribute('aria-pressed',String(removeLamps.getAttribute('aria-pressed')!=='true'))
+    update()
+  }
+  el('audit').onclick=()=>{
+    el('audit').hidden=true
+    el('review').hidden=false
+    update()
+    distanceSlider.focus({preventScroll:true})
+  }
+}
+fetch('benchmark.json').then(r=>r.json()).then(showBenchmark)
