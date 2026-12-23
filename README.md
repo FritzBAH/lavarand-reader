@@ -2,7 +2,7 @@
 
 **Institute for Decorative Fluid Dynamics** · Technical note 001
 
-[Interactive experiment](https://fritzbah.github.io/lavarand-reader/) · [34-second film](https://fritzbah.github.io/lavarand-reader/film.mp4) · [Paper](docs/paper.pdf) · [Measurements](docs/scores.csv)
+[Interactive experiment](https://fritzbah.github.io/lavarand-reader/) · [Portrait film](https://fritzbah.github.io/lavarand-reader/vertical.mp4) · [Landscape film](https://fritzbah.github.io/lavarand-reader/film.mp4) · [Paper](docs/paper.pdf) · [Measurements](docs/scores.csv)
 
 ![Observed synthetic wall and projected wax masks after one second](docs/poster.jpg)
 
@@ -41,7 +41,7 @@ python -m http.server 8000 --directory docs
 
 Open http://localhost:8000. Static files are already compiled. After editing app.ts, use `npx --package typescript@7.1.2 tsc app.ts --target es2020 --outDir docs --strict --skipLibCheck` to rebuild the browser script.
 
-To export the optional film, keep work/ after running the experiment, install Pillow 11.1.0, and run `python film.py`. It uses Windows Georgia, Georgia Italic, Arial and Consolas. On other platforms set FONT_DIR to a directory with compatible TrueType files named georgia.ttf, georgiai.ttf, arial.ttf and consola.ttf. The soundtrack is synthesized locally.
+To export the optional film, keep work/ after running the experiment, install Pillow 11.1.0, and run `python film.py` or `python portrait.py`. It uses Windows Georgia, Georgia Italic, Arial and Consolas. On other platforms set FONT_DIR to a directory with compatible TrueType files named georgia.ttf, georgiai.ttf, arial.ttf and consola.ttf. The soundtrack is synthesized locally.
 
 ## How the forecast works
 
@@ -51,4 +51,5 @@ To export the optional film, keep work/ after running the experiment, install Pi
 - [verify.py](verify.py) repeats scoring from published images, without importing the generator. [The note](https://fritzbah.github.io/lavarand-reader/paper.html) details limitations and scientific references.
 
 Lamp 014 had the lowest overlap at three seconds. It remains in the dataset pending a decision by Facilities.
+
 

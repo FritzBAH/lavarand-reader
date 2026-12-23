@@ -99,3 +99,9 @@ Promise.all([fetch('scores.json').then(r => r.json()), fetch('replay.mp4').then(
     };
     clip.src = URL.createObjectURL(video);
 }).catch(() => { el('phase').textContent = 'Capture unavailable · reload to retry'; });
+const phone = window.matchMedia('(max-width:760px)');
+function filmLink() {
+    el('movie').setAttribute('href', phone.matches ? 'vertical.mp4' : 'film.mp4');
+}
+phone.addEventListener('change', filmLink);
+filmLink();
