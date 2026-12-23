@@ -12,7 +12,7 @@ The institute is fictional. The scores are measured on one procedural clip. This
 
 ## Check the numbers without rendering
 
-Use Python 3.12 with a fresh virtual environment. From the repository root run
+Use Python 3.13 with a fresh virtual environment. From the repository root run
 
 ```sh
 python -m pip install -r requirements.txt
@@ -51,3 +51,4 @@ To export the optional film, keep work/ after running the experiment, install Pi
 - [verify.py](verify.py) repeats scoring from published images, without importing the generator. [The note](https://fritzbah.github.io/lavarand-reader/paper.html) details limitations and scientific references.
 
 Lamp 014 had the lowest overlap at three seconds. It remains in the dataset pending a decision by Facilities.
+
