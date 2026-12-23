@@ -1,0 +1,7 @@
+node_modules/
+.localdeps/
+.venv/
+__pycache__/
+work/
+*.log
+.DS_Store
