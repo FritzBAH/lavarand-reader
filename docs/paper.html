@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Technical note 001 · Short-horizon forecasting of decorative wax</title><link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg"></head>
+<body><header><div class="wrap mast"><a class="brand" href="./"><img src="mark.svg" width="43" height="43" alt="">Institute for Decorative<br>Fluid Dynamics</a><nav><a href="./">Replay</a><a href="paper.pdf">PDF ↓</a><a href="https://github.com/FritzBAH/lavarand-reader">Code ↗</a></nav></div></header>
+<article class="wrap paper">
+<div class="kicker"><i></i> TECHNICAL NOTE 001 &nbsp; / &nbsp; DECEMBER 2026</div>
+<h1>Short-horizon forecasting of decorative wax</h1>
+<p><em>Office of Transient Illumination · Institute for Decorative Fluid Dynamics</em></p>
+<p><strong>Abstract.</strong> We asked whether two images of a simulated lava lamp wall could predict the next five seconds of visible wax motion. At one second, a simple motion forecast beat the last observed frame by 14.8 percentage points of mean overlap. By five seconds, holding the image still won by 7.3 points. We recommend that the committee postpone its purchase of a supercomputer.</p>
+<p><strong>Disclosure.</strong> The institute and its committees are fictional. The measurements come from a real computer vision experiment on a single synthetic clip. This independent parody has no affiliation with Cloudflare and makes no claims about cryptographic outputs.</p>
+<h2>1. Apparatus</h2>
+<p>We generated a six-row array of 96 lamps. Each lamp contains four moving, deforming ellipses. Summing their smooth intensity fields makes nearby shapes appear to join. A fixed seed sets the motions. Glare, metal reflections and glow are procedural shading effects.</p>
+<p>Gyüre and Jánosi [1] describe heated blobs rising and later sinking. Müller and colleagues [2] demonstrate a particle-based lamp simulation. These inform the visual design. Our fixture uses prescribed motion and does not solve the fluid or heat equations.</p>
+<figure><img src="poster.jpg" alt="Rendered wall and forecast"><figcaption>Fig. 1 · Simulated observation and projected masks, one second after lock.</figcaption></figure><h2 class="newpage">2. Forecast protocol</h2>
+<p>The forecaster receives two lossless RGB frames, at −0.5 and 0 seconds. A fixed interior region removes most hardware. Pixels whose brightest channel exceeds 202 form the wax mask. A dense optical flow estimate [3] maps the last image back to the previous one.</p>
+<p>For each connected region of at least eight pixels, take the median backward displacement, reverse its sign and divide by 0.5 seconds. Translate each region by that velocity times the forecast horizon, rounded to whole pixels. Keep smaller specks still. Clip at the lamp boundary. We generate every mask before rendering the held-out frames.</p>
+<p>The comparison holds the last mask still, following the persistence baseline used in video prediction [4]. The green view shows predicted masks with a one-pixel outline for legibility. Scoring uses the masks before outlining or video compression.</p>
+<h2>3. Results</h2>
+<p>For each lamp, divide the area shared by the predicted and observed masks by the area covered by either. Average this intersection over union (IoU) equally across lamps. A lamp with an empty union for either method would drop out of both averages. All 96 lamps contributed at the tabulated times.</p>
+<table><thead><tr><th>Time</th><th>Motion</th><th>Frozen</th><th>Δ points</th></tr></thead><tbody>
+<tr><td>0.5 s</td><td>80.8%</td><td>70.5%</td><td>+10.3</td></tr>
+<tr><td>1 s</td><td>66.0%</td><td>51.3%</td><td>+14.8</td></tr>
+<tr><td>2 s</td><td>45.2%</td><td>32.8%</td><td>+12.4</td></tr>
+<tr><td>3 s</td><td>32.1%</td><td>26.3%</td><td>+5.7</td></tr>
+<tr><td>4 s</td><td>22.8%</td><td>23.4%</td><td>−0.7</td></tr>
+<tr><td>5 s</td><td>15.9%</td><td>23.2%</td><td>−7.3</td></tr>
+</tbody></table>
+<p>Differences use unrounded scores. The forecast led at frame 46 and trailed at frame 47, between 3.83 and 3.92 seconds. This crossover belongs to this clip. It does not establish a universal limit.</p>
+<h2 class="newpage">4. Incident report 014</h2><figure class="incident"><img src="incident.png" alt="Lamp 014 and its prediction"><figcaption>Fig. 2 · Lamp 014 at +3 s</figcaption></figure>
+<p>We selected the lamp with the lowest forecast IoU at three seconds. Lamp 014 scored 1.85%. A single velocity cannot represent multiple blobs moving apart, a change in direction or a change in shape. The brightness threshold can also confuse reflections with wax. All lamps share a renderer, and the observations overlap in time. We make no population-level statistical claim.</p>
+<p>The committee considered removing lamp 014 as an outlier. Facilities declined to move the shelf.</p>
+<h2 style="clear:both">5. Reproduction</h2>
+<p>The <a href="https://github.com/FritzBAH/lavarand-reader">repository</a> includes the two inputs, lossless future samples, a separate verification script and the procedural renderer. The <a href="scores.csv">complete table</a> includes 5,856 lamp-time pairs. Use the PNGs for measurement. The compressed replay is for inspection.</p>
+<h2>References</h2>
+<ol><li>Gyüre &amp; Jánosi (2009). <a href="https://doi.org/10.1103/PhysRevE.80.046307">Basics of lava-lamp convection</a>. Physical Review E, 80, 046307.</li>
+<li>Müller et al. (2005). <a href="https://cgl.ethz.ch/Downloads/Publications/Papers/2005/Mue05a/Mue05a.pdf">Particle-Based Fluid-Fluid Interaction</a>. Symposium on Computer Animation, §4.2.</li>
+<li>Farnebäck (2003). <a href="https://doi.org/10.1007/3-540-45103-X_50">Two-Frame Motion Estimation Based on Polynomial Expansion</a>. SCIA.</li>
+<li>Luc et al. (2017). <a href="https://openaccess.thecvf.com/content_ICCV_2017/papers/Luc_Predicting_Deeper_Into_ICCV_2017_paper.pdf">Predicting Deeper into the Future of Semantic Segmentation</a>. ICCV, Table 1.</li></ol>
+</article></body></html>
+

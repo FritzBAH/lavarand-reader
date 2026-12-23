@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LavaRand Reader · Institute for Decorative Fluid Dynamics</title>
+<meta name="description" content="Can two frames predict a wall of 96 lava lamps? Scrub a real optical-flow forecast of a synthetic scene. A deadpan research parody.">
+<meta property="og:image" content="https://fritzbah.github.io/lavarand-reader/freeze.png">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
+<body>
+<header><div class="wrap mast"><a class="brand" href="./"><img src="mark.svg" alt="" width="43" height="43">Institute for Decorative<br>Fluid Dynamics</a>
+<nav><a href="#results">Results</a><a href="paper.html">Paper</a><a href="https://github.com/FritzBAH/lavarand-reader">GitHub ↗</a></nav></div></header>
+<main class="wrap">
+<div class="intro"><div><div class="kicker"><i></i> EXPERIMENT 001 &nbsp; / &nbsp; VISUAL FORECASTING</div>
+<h1>LavaRand Reader</h1><p>Two frames. Ninety-six lamps. How far ahead can we see?</p></div>
+<a class="movie" href="film.mp4"><span>▶</span> Watch the film</a></div>
+<section class="instrument" aria-label="Wall experiment">
+<div class="feeds"><div><b><i></i> Observation</b><small>SYNTHETIC CAMERA 01</small></div><div><b><i></i> Forecast</b><small>OPTICAL FLOW</small></div></div>
+<div class="screen"><video id="clip" playsinline muted preload="auto" poster="poster.jpg" aria-label="Observed simulated wall on the left and forecast wax outlines on the right"></video><div class="box" id="left"></div><div class="box" id="right"></div></div>
+<div class="transport"><button id="play" aria-label="Play">▶</button><output id="clock">+0.00 s</output>
+<div class="track"><input type="range" id="scrub" min="0" max="96" step="1" value="36" aria-label="Replay frame"><span>−3s</span><span>0 · LOCK</span><span>+5s</span></div>
+<button id="speed" title="Playback speed">1×</button><button id="reset" aria-label="Replay from beginning">↺</button></div>
+<div class="bar"><span id="phase">Loading capture…</span><span>16 × 6 &nbsp; / &nbsp; 12 FPS</span></div></section>
+<div class="caption"><span><strong>Fig. 1</strong> &nbsp; Select any lamp to inspect its forecast. All future positions are locked at zero.</span><span>Simulated footage · Research satire</span></div>
+<section class="inspection"><div class="lamp">
+<div class="label">Lamp inspector</div>
+<div class="detail"><canvas id="zoom" width="320" height="308" aria-label="Selected lamp and predicted mask"></canvas>
+<div class="read"><div><button id="prev" aria-label="Previous lamp">←</button><strong id="lampNo">047</strong><button id="next" aria-label="Next lamp">→</button></div>
+<p id="local">—</p><small>WAX OVERLAP</small></div></div></div>
+<div class="analysis"><div class="label">Entire wall · mean overlap</div>
+<div class="metrics"><div><small>FORECAST</small><strong id="mean">—</strong></div><div><small>FROZEN FRAME</small><strong id="hold">—</strong></div><div><small>DIFFERENCE</small><strong id="gain">—</strong></div></div>
+<button class="miss" id="worst">Inspect largest miss at +3s ↗</button></div></section>
+<section id="results"><div class="kicker"><i></i> 01 &nbsp; / &nbsp; RESULTS</div>
+<h2>When does motion help?</h2>
+<div class="columns"><div><p id="finding"></p><p>We score the overlap between predicted and observed wax. A perfect match scores 100%. The shelves, glass and most of the heater stay out of the calculation.</p>
+<p>One synthetic clip can show how the method fails. It cannot tell us how well it would work on a real wall.</p><a href="scores.csv" download>Download all scores ↓</a></div>
+<div><div class="legend"><span>● &nbsp; Motion</span><span>● &nbsp; Frozen frame</span></div><svg id="chart" viewBox="0 0 520 250" role="img" aria-label="Mean overlap from zero to five seconds"></svg>
+<div class="times" id="times"></div></div></div></section>
+<section><div class="kicker"><i></i> 02 &nbsp; / &nbsp; METHOD</div><h2>A very short memory.</h2>
+<div class="columns"><div><p>Inspired by Cloudflare’s LavaRand wall, we made our own fictional array. The forecaster gets exactly two pictures, half a second apart. It estimates where each patch of wax was going and keeps it moving at that speed.</p>
+<p>The lamps keep changing shape. The forecast has no idea how. Watch two blobs merge and you’ll see the problem.</p></div>
+<div class="resources"><a href="paper.html">Technical note 001 <span>Read ↗</span></a><a href="observed.mp4" download>Held-out observation <span>MP4 ↓</span></a><a href="https://github.com/FritzBAH/lavarand-reader">Reproduce the study <span>GitHub ↗</span></a></div></div></section>
+</main><footer><div class="wrap"><b>Institute for Decorative Fluid Dynamics</b><p>A fictional lab. Real measurements on simulated lamps. No affiliation with Cloudflare. This experiment predicts visible shapes only.</p><small>Facilities requests that the lamps remain upright.</small></div></footer>
+</body></html>
